@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine?</title>
+  <style>
+    body {
+      background-color: #ffe6eb;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    h1 { color: #ff4d6d; margin-bottom: 30px; }
+    button {
+      font-size: 18px;
+      padding: 12px 24px;
+      margin: 10px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    #yes { background-color: #ff4d6d; color: white; }
+    #no { background-color: #ccc; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Will you be my Valentine? 💖</h1>
+    <button id="yes" onclick="growYes()">Yes 💘</button>
+    <button id="no" onclick="sayNo()">No 😐</button>
+  </div>
+  <script>
+    let yesScale = 1;
+    function growYes() {
+      yesScale += 0.15;
+      document.getElementById("yes").style.transform = `scale(${yesScale})`;
+      if (yesScale >= 2) {
+        document.body.innerHTML = `
+          <div style="text-align:center;">
+            <h1 style="color:#ff4d6d;">YAY!!! 💕🥰</h1>
+            <p>You’re officially my Valentine ❤️</p>
+          </div>
+        `;
+      }
+    }
+    function sayNo() {
+      alert("Oh no! 💔 Maybe next time?");
+    }
+  </script>
+</body>
+</html>
